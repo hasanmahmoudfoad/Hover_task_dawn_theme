@@ -5,9 +5,10 @@
   color: rgb(var(--color-foreground));
 }
 
-.price > * {
+.price>* {
   display: inline-block;
   vertical-align: top;
+
 }
 
 .price.price--unavailable {
@@ -77,6 +78,9 @@
   display: initial;
   flex-direction: row;
   flex-wrap: wrap;
+  font-size: 20px;
+  font-family: 'Gotham';
+  font-weight: 700;
 }
 
 .price--center {
@@ -86,7 +90,8 @@
 
 .price--on-sale .price-item--regular {
   text-decoration: line-through;
-  color: rgba(var(--color-foreground), 0.75);
+  /* color: rgba(var(--color-foreground), 0.75); */
+  color: #25252580;
   font-size: 1.3rem;
 }
 
@@ -97,4 +102,84 @@
   line-height: calc(1 + 0.2 / var(--font-body-scale));
   margin-top: 0.2rem;
   color: rgba(var(--color-foreground), 0.7);
+}
+
+
+
+
+
+@media screen and (min-width: 990px) and (max-width: 1400px) {}
+
+@media screen and (min-width: 1201px) {
+  .twp-price .price__regular .price-item--regular {
+    font-size: 20px;
+  }
+
+  .twp-price .price__sale .price-item--regular {
+    font-size: 20px;
+  }
+
+  .twp-price .price__sale .price-item--last {
+    font-size: 20px;
+  }
+}
+
+
+@media screen and (min-width: 991px) and (max-width: 1200px) {
+  .twp-price .price__regular .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--last {
+    font-size: 16px;
+  }
+
+}
+
+@media screen and (min-width: 750px) and (max-width: 990px) {
+  .twp-price .price__regular .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--last {
+    font-size: 16px;
+  }
+
+}
+
+@media screen and (min-width: 501px) and (max-width: 749px) {
+  .twp-price .price__regular .price-item--regular {
+    font-size: 20px;
+  }
+
+  .twp-price .price__sale .price-item--regular {
+    font-size: 20px;
+  }
+
+  .twp-price .price__sale .price-item--last {
+    font-size: 20px;
+  }
+}
+
+@media screen and (min-width: 360px) and (max-width: 500px) {
+  .twp-price .price__regular .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--regular {
+    font-size: 16px;
+  }
+
+  .twp-price .price__sale .price-item--last {
+    font-size: 16px;
+  }
+
 }

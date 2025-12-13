@@ -1,0 +1,103 @@
+.hover-variant-selects {
+    display: flex;
+    gap: 2rem;
+    width: 100%;
+    align-items: center;
+
+}
+
+.hover-variant-selects .hover-variant-fieldset {
+    width: 100%;
+    border: 1px solid #9A9A9A26;
+    flex: 1 1 100%;
+    border-radius: 15px;
+    padding: 10px 25px 15px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.hover-variant-selects .hover-variant-fieldset legend {
+    padding: 4px 14px;
+    background: #F3F3F3;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Gotham';
+    text-align: center;
+    font-weight: 500;
+    color: #171714;
+}
+
+
+.hover-variant-selects .hover-variant-fieldset input[type=radio]:checked+label {
+    background: #E2F2F3;
+    color: #000;
+    border: none;
+}
+
+
+.hover-variant-selects .hover-variant-fieldset label {
+    border: 1px solid #9A9A9A26 !important;
+}
+
+
+
+
+
+
+
+
+@media screen and (min-width: 990px) and (max-width: 1400px) {}
+
+@media screen and (min-width: 1201px) {}
+
+@media screen and (min-width: 991px) and (max-width: 1200px) {}
+
+@media screen and (min-width: 750px) and (max-width: 990px) {}
+
+@media screen and (min-width: 501px) and (max-width: 749px) {}
+
+@media screen and (min-width: 360px) and (max-width: 500px) {
+
+}
+
+
+
+
+@media screen and (min-width: 1201px) {
+    .hover-variant-selects {
+        flex-direction: row;
+    }
+}
+
+@media screen and (min-width: 750px) and (max-width: 1200px) {
+    .hover-variant-selects {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 749px) {
+    .hover-variant-selects {
+        flex-direction: column;
+    }
+
+    .hover-variant-selects .hover-variant-fieldset {
+        max-width: unset;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .hover-variant-selects {
+        flex-direction: column;
+
+    }
+
+    .hover-variant-selects .hover-variant-fieldset {
+        max-width: unset;
+        width: 100%;
+
+    }
+}
+
+@media screen and (max-width: 450px) {}

@@ -9,9 +9,15 @@
   {% render 'product-variant-picker', product: product, block: block, product_form_id: product_form_id %}
 {% endcomment %}
 {%- unless product.has_only_default_variant -%}
+  
+  {% if section.settings.enable_hover_variant_picker and template.name == 'product'%}
+    {{ 'hover-pill-variant-picker.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
   <variant-selects
     id="variant-selects-{{ section.id }}"
     data-section="{{ section.id }}"
+    class="{% if section.settings.enable_hover_variant_picker %} hover-variant-selects{% endif %}"
     {{ block.shopify_attributes }}
   >
     {%- for option in product.options_with_values -%}
@@ -43,7 +49,7 @@
           %}
         </fieldset>
       {%- elsif picker_type == 'button' -%}
-        <fieldset class="js product-form__input product-form__input--pill">
+        <fieldset class="js product-form__input product-form__input--pill {% if section.settings.enable_hover_variant_picker %} hover-variant-fieldset{% endif %}">
           <legend class="form__label">{{ option.name }}</legend>
           {% render 'product-variant-options',
             product: product,
