@@ -26,7 +26,7 @@
   assign price_min = product.price_min
   assign price_max = product.price_max
   assign available = target.available | default: false
-  assign money_price = price | money
+  assign money_price = price | money_without_currency
   assign money_price_min = price_min | money
   assign money_price_max = price_max | money
   if settings.currency_code_enabled
@@ -38,7 +38,16 @@
   if target == product and product.price_varies
     assign money_price = 'products.product.price.from_price_html' | t: price: money_price
   endif
+ 
+
 -%}
+   {% assign shop_currency_symbol = shop.currency | money_without_currency | money_without_trailing_zeros | remove: '0'%}
+  {% comment %} 
+    {% assign hover_product_price =  product.price | money_without_currency %}
+    {% assign hover_product_compared_price =  product.compare_at_price | money_without_currency %} 
+  {% endcomment %}
+
+
 
 {%- unless target == null and placeholder == null -%}
   <div
@@ -67,11 +76,8 @@
               </span>
               <span>
                 <s class="price-item price-item--regular variant-item__old-price">
-                  {% if settings.currency_code_enabled %}
-                    {{ compare_at_price | money_with_currency }}
-                  {% else %}
-                    {{ compare_at_price | money }}
-                  {% endif %}
+                
+                    {{ compare_at_price | money_without_currency }}{{ shop_currency_symbol }}
                 </s>
               </span>
             {%- endunless -%}
@@ -86,7 +92,7 @@
         {%- else -%}
           <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
           <span class="price-item price-item--regular">
-            {{ money_price }}
+          {{ money_price }}{{ shop_currency_symbol }}
           </span>
         {%- endif -%}
       </div>
@@ -95,17 +101,13 @@
           <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.regular_price' | t }}</span>
           <span>
             <s class="price-item price-item--regular">
-              {% if settings.currency_code_enabled %}
-                {{ compare_at_price | money_with_currency }}
-              {% else %}
-                {{ compare_at_price | money }}
-              {% endif %}
+              {{ compare_at_price | money_without_currency }}{{ shop_currency_symbol }}
             </s>
           </span>
         {%- endunless -%}
         <span class="visually-hidden visually-hidden--inline">{{ 'products.product.price.sale_price' | t }}</span>
         <span class="price-item price-item--sale price-item--last">
-          {{ money_price }}
+          {{ money_price }}{{ shop_currency_symbol }}
         </span>
       </div>
       {%- if product.selected_or_first_available_variant.unit_price_measurement -%}

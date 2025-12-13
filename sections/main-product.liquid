@@ -73,22 +73,55 @@
   {%- endif -%}
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
-  <div class="page-width">
+  <div class="product-page-width">
     <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
       <div class="grid__item product__media-wrapper">
         {% render 'product-media-gallery', variant_images: variant_images %}
       </div>
-      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} hover-product-info-wrapper">
         <section
           id="ProductInfo-{{ section.id }}"
           class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
         >
           {%- assign product_form_id = 'product-form-' | append: section.id -%}
 
+
           {%- for block in section.blocks -%}
             {%- case block.type -%}
+              {%- when 'rating_badges' -%}
+                <div class="hover--rating-wrapper" {{ block.shopify_attributes }}>
+                  <p class="rating-text">{{ block.settings.Rating_keyword }}</p>
+                    <div class="rating-badge">
+                      {% if block.settings.badge_image_1 != blank %}
+                        {{ block.settings.badge_image_1 | image_url: width: 300 | image_tag: alt: 'Rating Badge'}}
+                      {% endif %}
+                    </div>
+                  <p class="rating-text">{{ block.settings.Rating_number }}</p>
+                    <div class="rating-badge">
+                      {% if block.settings.badge_image_2 != blank %}
+                        {{ block.settings.badge_image_2 | image_url: width: 300 | image_tag: alt: 'Rating Badge'}}
+                      {% endif %}
+                    </div>
+                </div>
+              {%- when 'estimated_arrival'-%}
+                 <div class="hover--arriving-time-wrapper" {{ block.shopify_attributes }}>
+                  {% if block.settings.arrival_duration != blank %}
+                    <div class="hover--arriving-time">
+                        {{ block.settings.arrival_duration }}
+                    </div>
+                  {% endif %}
+                 </div>
               {%- when '@app' -%}
                 {% render block %}
+
+                {% comment %} Used template.suffix to avoid overriding on other product templates {% endcomment %}
+                {% unless template.suffix %}
+                  {% if block.id contains 'subscriptions_app_block' %}
+                    {{ 'subscribe-app-styles.css' | asset_url | stylesheet_tag }}
+                  {% endif %}
+                {% endunless %}
+
+
               {%- when 'text' -%}
                 <p
                   class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
@@ -96,6 +129,28 @@
                 >
                   {{- block.settings.text -}}
                 </p>
+              {%- when 'title_with_price' -%}
+                {% assign price_box_adjust = 'hover-price-layout' %}
+                {% assign price_class_string = 'price--large ' | append: price_box_adjust %}
+
+                <div class="product__title-with-price twp-container" {{ block.shopify_attributes }}>
+                  <div class="product__title  twp-title">
+                    <h1 class="h1">
+                      {{ product.title | escape }}
+                    </h1>
+                  </div>
+                  <div id="price-{{ section.id }}" role="status" class="twp-price">
+                    {%- render 'price',
+                      product: product,
+                      use_variant: true,
+                      show_badges: true,
+                      show_compare_at_price: true,
+                      price_class: price_class_string
+                    -%}
+                    
+                  </div>
+
+                </div>
               {%- when 'title' -%}
                 <div class="product__title" {{ block.shopify_attributes }}>
                   <h1>{{ product.title | escape }}</h1>
@@ -193,6 +248,7 @@
                 </p>
               {%- when 'description' -%}
                 {%- if product.description != blank -%}
+                  {{ 'product-description-custom-styles.css' | asset_url | stylesheet_tag }}
                   <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
                     {{ product.description }}
                   </div>
@@ -219,7 +275,8 @@
                           {{ block.settings.heading | default: block.settings.page.title | escape }}
                         </h2>
                       </div>
-                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                      {% comment %} {{- 'icon-caret.svg' | inline_asset_content -}} {% endcomment %}
+                      {{- 'hover-icon-caret.svg' | inline_asset_content -}}
                     </summary>
                     <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                       {{ block.settings.content }}
@@ -735,6 +792,20 @@
     <script type="application/ld+json">
       {{ product | structured_data }}
     </script>
+
+
+{% unless product.has_only_default_variant %}
+  
+  {% comment %} workaround to pass a unique var to the js file {% endcomment %}
+  {% assign passed_section_id = section.id %}
+  <script>
+      var passed_section_id = `{{ section.id }}`;
+  </script>
+
+  {{ 'buy-button-display-price.js' | asset_url | script_tag }}
+
+{% endunless %}
+
   </div>
 </product-info>
 
@@ -746,6 +817,44 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type" : "estimated_arrival",
+      "name" : "Estimated arrival",
+      "settings":[
+        {
+          "type": "richtext",
+          "id": "arrival_duration",
+          "label": "Custom arrival duration"
+        }
+      ]
+    },
+    {
+      "type": "rating_badges",
+      "name": "Rating badges",
+      "settings": [
+        {
+          "type": "text",
+          "id": "Rating_keyword",
+          "label": "Select badge image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_image_1",
+          "label": "Select badge image 1"
+        },
+        {
+          "type": "text",
+          "id": "Rating_number",
+          "label": "Select badge image 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_image_2",
+          "label": "Select badge image 2"
+        }
+      ],
+      "limit": 1
     },
     {
       "type": "text",
@@ -782,6 +891,11 @@
     {
       "type": "title",
       "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1
+    },
+    {
+      "type": "title_with_price",
+      "name": "Title With Price",
       "limit": 1
     },
     {
@@ -2103,12 +2217,27 @@
     },
     {
       "type": "header",
+      "content": "Sublement dosage."
+    },
+    {
+      "type" : "text",
+      "id" : "product_dosage",
+      "label" : "Product dosage badge text",
+      "default": "Regular dose",
+      "info": "this is used to display the dosage of the supplement on the featured product image as a badge"
+    },
+    {
+      "type": "header",
       "content": "t:sections.main-product.settings.header.content"
     },
     {
       "type": "select",
       "id": "media_size",
       "options": [
+        {
+          "value": "hover",
+          "label": "Hover"
+        },
         {
           "value": "small",
           "label": "t:sections.main-product.settings.media_size.options__1.label"
@@ -2238,6 +2367,12 @@
       "id": "enable_video_looping",
       "default": false,
       "label": "t:sections.main-product.settings.enable_video_looping.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_variant_picker",
+      "default": false,
+      "label": "Enable hover variant picker"
     },
     {
       "type": "header",

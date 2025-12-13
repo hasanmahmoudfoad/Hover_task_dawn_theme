@@ -19,10 +19,10 @@
           "type": "shopify:\/\/apps\/subscriptions\/blocks\/app-block\/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
           "settings": {
             "color_text_body": "#000000",
-            "dividers_color": "#ff1919",
-            "bacgkround_color": "#19d300",
+            "dividers_color": "#171714",
+            "bacgkround_color": "#ffffff",
             "border_thickness": 0,
-            "border_radius": 3,
+            "border_radius": 28,
             "subscription_policy_url": "",
             "product": "{{product}}"
           }
@@ -104,13 +104,13 @@
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_size": "medium",
+        "media_size": "hover",
         "constrain_to_viewport": true,
         "media_fit": "cover",
         "gallery_layout": "stacked",
         "mobile_thumbnails": "hide",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": "none",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 60,

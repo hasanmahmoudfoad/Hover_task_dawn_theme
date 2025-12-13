@@ -22,12 +22,17 @@
       if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
         assign show_dynamic_checkout = true
       endif
-    -%}
 
+      assign currency_symbol = shop.currency | money_without_currency | money_without_trailing_zeros | remove: '0'
+      assign submit_btn_price =  product.selected_or_first_available_variant.price | money_without_currency | remove: ',' | remove: '00' | plus: 0
+
+
+    -%}
     <product-form
-      class="product-form"
+      class="product-form "
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
+      {% if template.name == 'product' %}style='margin-bottom: 0;'{% endif %}
     >
       <div class="product-form__error-message-wrapper" role="alert" hidden>
         <span class="svg-wrapper">
@@ -88,7 +93,7 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {{ 'products.product.add_to_cart' | t }} 
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}
